@@ -1,4 +1,109 @@
 {
   "schema": "reisekosten.maps.v1",
-  "packages": []
+  "packages": [
+    {
+      "region": "BB",
+      "source": "OSM",
+      "date": "2026-12-17",
+      "sizeBytes": 297955328,
+      "sha256": "4765a775237d779cd6f53f05610f2646dacb34ff32868626e2efdb80d0fbaed4",
+      "downloadURL": "https://github.com/marbec75/reisekosten-karten/releases/download/karte-BB-50162314169-1/BB_OSM.sqlite"
+    },
+    {
+      "region": "BW",
+      "source": "OSM",
+      "date": "2026-12-17",
+      "sizeBytes": 766877696,
+      "sha256": "dbfb46f60164667b552b8023cb5263749f1a6cb288f7b6f01da89799fd8dc5a2",
+      "downloadURL": "https://github.com/marbec75/reisekosten-karten/releases/download/karte-BW-50162314169-1/BW_OSM.sqlite"
+    },
+    {
+      "region": "BY",
+      "source": "OSM",
+      "date": "2026-12-17",
+      "sizeBytes": 721887232,
+      "sha256": "fc12797578f630845e1ee73afe0cdbe9ecec8d79b20f061db021d80359046df5",
+      "downloadURL": "https://github.com/marbec75/reisekosten-karten/releases/download/karte-BY-50162314169-1/BY_OSM.sqlite"
+    },
+    {
+      "region": "HB",
+      "source": "OSM",
+      "date": "2026-12-17",
+      "sizeBytes": 28958720,
+      "sha256": "38b7b22bac55e97c0a810458a9b70fca366e4892e0caf4900bf800a96518be5f",
+      "downloadURL": "https://github.com/marbec75/reisekosten-karten/releases/download/karte-HB-50162314169-1/HB_OSM.sqlite"
+    },
+    {
+      "region": "HE",
+      "source": "OSM",
+      "date": "2026-12-17",
+      "sizeBytes": 388362240,
+      "sha256": "c1236dd0bfc9d8cfb6f7c5ca3eddacd4f636855d985802dc4cfcf93bee06412e",
+      "downloadURL": "https://github.com/marbec75/reisekosten-karten/releases/download/karte-HE-50162314169-1/HE_OSM.sqlite"
+    },
+    {
+      "region": "HH",
+      "source": "OSM",
+      "date": "2026-12-17",
+      "sizeBytes": 59412480,
+      "sha256": "3d8bef4271aea88c0b5b56897bb9927c76c430a667604f113aa75bc533cb04e9",
+      "downloadURL": "https://github.com/marbec75/reisekosten-karten/releases/download/karte-HH-50162314169-1/HH_OSM.sqlite"
+    },
+    {
+      "region": "MV",
+      "source": "OSM",
+      "date": "2026-12-17",
+      "sizeBytes": 116822016,
+      "sha256": "21259699033cf267f23491131a79b0459fc81e5badc1e525a0e1b6529fa073eb",
+      "downloadURL": "https://github.com/marbec75/reisekosten-karten/releases/download/karte-MV-50162314169-1/MV_OSM.sqlite"
+    },
+    {
+      "region": "NI",
+      "source": "OSM",
+      "date": "2026-12-17",
+      "sizeBytes": 609402880,
+      "sha256": "e6ea62430ab9d2b8f2d9bbe5efb2a40d4509b7db89a7397ff3b1d8497ee4152a",
+      "downloadURL": "https://github.com/marbec75/reisekosten-karten/releases/download/karte-NI-50162314169-1/NI_OSM.sqlite"
+    },
+    {
+      "region": "RP",
+      "source": "OSM",
+      "date": "2026-12-17",
+      "sizeBytes": 312340480,
+      "sha256": "bdd0f3883cf7a33e2220281762953f7cf13ca91907a2c8c7cc6f5f765a0c913e",
+      "downloadURL": "https://github.com/marbec75/reisekosten-karten/releases/download/karte-RP-50162314169-1/RP_OSM.sqlite"
+    },
+    {
+      "region": "SH",
+      "source": "OSM",
+      "date": "2026-12-17",
+      "sizeBytes": 181182464,
+      "sha256": "3411aca274c30e2d46a380448ab3f13f99b5efcdd5f9e0bbd5bac6bc7ce8cdb4",
+      "downloadURL": "https://github.com/marbec75/reisekosten-karten/releases/download/karte-SH-50162314169-1/SH_OSM.sqlite"
+    },
+    {
+      "region": "SL",
+      "source": "OSM",
+      "date": "2026-12-17",
+      "sizeBytes": 73842688,
+      "sha256": "f791a0b89bd4b914ab7205934bf00b2de32f2089bf91fe543475ee30030fd77f",
+      "downloadURL": "https://github.com/marbec75/reisekosten-karten/releases/download/karte-SL-50162314169-1/SL_OSM.sqlite"
+    },
+    {
+      "region": "ST",
+      "source": "OSM",
+      "date": "2026-12-17",
+      "sizeBytes": 173522944,
+      "sha256": "60055292b7c4e52d6bf82b75c4f441c479ee40b70c7d08482b77407f64988648",
+      "downloadURL": "https://github.com/marbec75/reisekosten-karten/releases/download/karte-ST-50162314169-1/ST_OSM.sqlite"
+    },
+    {
+      "region": "TH",
+      "source": "OSM",
+      "date": "2026-12-17",
+      "sizeBytes": 141778944,
+      "sha256": "5f764eb99b70d9199b3d389f09ed3f1e0d359c6e1d796c73cff0ad3a10ab6145",
+      "downloadURL": "https://github.com/marbec75/reisekosten-karten/releases/download/karte-TH-50162314169-1/TH_OSM.sqlite"
+    }
+  ]
 }
