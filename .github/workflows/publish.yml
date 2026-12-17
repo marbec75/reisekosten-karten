@@ -1,0 +1,103 @@
+name: Kartenpakete erstellen und veröffentlichen
+"on":
+  workflow_dispatch:
+    inputs:
+      region:
+        description: Bundesland (ALL = alle 16)
+        type: choice
+        required: true
+        default: BW
+        options: [ALL, BW, BY, BE, BB, HB, HH, HE, MV, NI, NW, RP, SL, SN, ST, SH, TH]
+permissions:
+  contents: read
+concurrency:
+  group: reisekosten-public-map-catalog
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      regions: ${{ steps.plan.outputs.regions }}
+    steps:
+      - id: plan
+        env:
+          REGION: ${{ inputs.region }}
+          PRIVATE_REPO: ${{ github.event.repository.private }}
+        run: |
+          set -euo pipefail
+          if [ "$PRIVATE_REPO" = "true" ]; then
+            echo "Dieses separate Karten-Repository muss öffentlich sein. Niemals das private App-Projekt veröffentlichen."
+            exit 1
+          fi
+          python3 - <<'PY'
+          import json,os
+          regions="BW BY BE BB HB HH HE MV NI NW RP SL SN ST SH TH".split()
+          r=os.environ["REGION"]
+          assert r=="ALL" or r in regions
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              f.write("regions="+json.dumps(regions if r=="ALL" else [r])+"\n")
+          PY
+  build:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        region: ${{ fromJSON(needs.plan.outputs.regions) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build and verify public data
+        env:
+          REGION: ${{ matrix.region }}
+        run: |
+          set -euo pipefail
+          python -m pip install 'osmium>=4,<5'
+          python DataTools/test_regions.py
+          mkdir -p package meta
+          python -u DataTools/build_regions.py --region "$REGION" --out "package/${REGION}_OSM.sqlite"
+          python DataTools/check_db.py "package/${REGION}_OSM.sqlite" "$REGION" OSM
+          printf '© OpenStreetMap-Mitwirkende\nOpen Database License (ODbL) 1.0: https://opendatacommons.org/licenses/odbl/1-0/\nQuelle: https://download.geofabrik.de/europe/germany.html\nAufbereitet als lokale SQLite-Ortsdatenbank. Keine personenbezogenen App-Daten.\n' > package/LIZENZ.txt
+      - name: Publish immutable release assets
+        env:
+          REGION: ${{ matrix.region }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="karte-${REGION}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          python DataTools/catalog_tool.py entry "package/${REGION}_OSM.sqlite" "$GITHUB_REPOSITORY" "$TAG" "meta/${REGION}.json"
+          gh release create "$TAG" "package/${REGION}_OSM.sqlite" package/LIZENZ.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Offline-Karte ${REGION}" --notes "© OpenStreetMap-Mitwirkende, ODbL 1.0. Quelle Geofabrik. Siehe LIZENZ.txt." --latest=false
+      - uses: actions/upload-artifact@v4
+        with:
+          name: meta-${{ matrix.region }}
+          path: meta/*.json
+          if-no-files-found: error
+  catalog:
+    needs: [plan, build]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: meta-*
+          path: new_meta
+          merge-multiple: true
+      - name: Publish only verified package entries
+        run: |
+          set -euo pipefail
+          python3 DataTools/catalog_tool.py merge catalog.json new_meta
+          git config user.name "reisekosten-karten[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add catalog.json
+          if ! git diff --cached --quiet; then git commit -m "Update public offline map catalog"; git push; fi
